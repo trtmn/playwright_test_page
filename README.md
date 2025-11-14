@@ -19,7 +19,7 @@ All elements include:
 
 ## View the Page
 
-The page is published on GitHub Pages: [View Live](https://YOUR_USERNAME.github.io/playwright_test_page/)
+The page is published on GitHub Pages: [View Live](https://trtmn.github.io/playwright_test_page/)
 
 ## Local Development
 
