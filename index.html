@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playwright Test Page</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h1, h2, h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        section {
+            margin-bottom: 40px;
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 5px;
+            background: #fafafa;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #555;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="number"],
+        input[type="date"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        button {
+            padding: 10px 20px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        
+        button:hover {
+            background-color: #2980b9;
+        }
+        
+        button.secondary {
+            background-color: #95a5a6;
+        }
+        
+        button.secondary:hover {
+            background-color: #7f8c8d;
+        }
+        
+        button.danger {
+            background-color: #e74c3c;
+        }
+        
+        button.danger:hover {
+            background-color: #c0392b;
+        }
+        
+        button:disabled {
+            background-color: #bdc3c7;
+            cursor: not-allowed;
+        }
+        
+        .checkbox-group,
+        .radio-group {
+            margin: 10px 0;
+        }
+        
+        .checkbox-group label,
+        .radio-group label {
+            display: inline-block;
+            margin-left: 5px;
+            font-weight: normal;
+        }
+        
+        a {
+            color: #3498db;
+            text-decoration: none;
+            margin-right: 15px;
+        }
+        
+        a:hover {
+            text-decoration: underline;
+        }
+        
+        .image-gallery {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        
+        .image-gallery img {
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            max-width: 200px;
+            height: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: 600;
+        }
+        
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        ul, ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        
+        li {
+            margin: 5px 0;
+        }
+        
+        .alert {
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+            border-left: 4px solid;
+        }
+        
+        .alert-success {
+            background-color: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+        
+        .alert-error {
+            background-color: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+        
+        .alert-info {
+            background-color: #d1ecf1;
+            border-color: #17a2b8;
+            color: #0c5460;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            margin: 5px;
+        }
+        
+        .status-active {
+            background-color: #28a745;
+            color: white;
+        }
+        
+        .status-inactive {
+            background-color: #6c757d;
+            color: white;
+        }
+        
+        .status-pending {
+            background-color: #ffc107;
+            color: #000;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 15% auto;
+            padding: 20px;
+            border-radius: 8px;
+            width: 80%;
+            max-width: 500px;
+        }
+        
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .close:hover {
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 id="main-heading" aria-label="Main page heading">Playwright Test Page</h1>
+            <p id="page-description" aria-describedby="main-heading">
+                This page contains various HTML elements with IDs and ARIA attributes for testing with Playwright.
+            </p>
+        </header>
+
+        <!-- Navigation Section -->
+        <section id="navigation-section" aria-label="Navigation section">
+            <h2 id="nav-heading">Navigation Links</h2>
+            <nav id="main-nav" aria-label="Main navigation">
+                <a href="#forms" id="link-forms" aria-label="Go to forms section">Forms</a>
+                <a href="#images" id="link-images" aria-label="Go to images section">Images</a>
+                <a href="#tables" id="link-tables" aria-label="Go to tables section">Tables</a>
+                <a href="#lists" id="link-lists" aria-label="Go to lists section">Lists</a>
+                <a href="#buttons" id="link-buttons" aria-label="Go to buttons section">Buttons</a>
+                <a href="https://playwright.dev" id="link-external" target="_blank" aria-label="Visit Playwright documentation">Playwright Docs</a>
+            </nav>
+        </section>
+
+        <!-- Form Section -->
+        <section id="forms" aria-label="Forms section">
+            <h2 id="forms-heading">Form Elements</h2>
+            
+            <form id="contact-form" aria-label="Contact form">
+                <div class="form-group">
+                    <label for="name-input" id="name-label">Full Name</label>
+                    <input 
+                        type="text" 
+                        id="name-input" 
+                        name="name" 
+                        placeholder="Enter your name"
+                        aria-required="true"
+                        aria-describedby="name-help"
+                    >
+                    <small id="name-help" class="help-text">Please enter your full name</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="email-input" id="email-label">Email Address</label>
+                    <input 
+                        type="email" 
+                        id="email-input" 
+                        name="email" 
+                        placeholder="your.email@example.com"
+                        aria-required="true"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password-input" id="password-label">Password</label>
+                    <input 
+                        type="password" 
+                        id="password-input" 
+                        name="password" 
+                        placeholder="Enter password"
+                        aria-required="true"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="age-input" id="age-label">Age</label>
+                    <input 
+                        type="number" 
+                        id="age-input" 
+                        name="age" 
+                        min="0" 
+                        max="120"
+                        value="25"
+                        aria-label="Age in years"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="birthdate-input" id="birthdate-label">Birth Date</label>
+                    <input 
+                        type="date" 
+                        id="birthdate-input" 
+                        name="birthdate"
+                        aria-label="Select your birth date"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="country-select" id="country-label">Country</label>
+                    <select id="country-select" name="country" aria-label="Select your country">
+                        <option value="">-- Select a country --</option>
+                        <option value="us" id="option-us">United States</option>
+                        <option value="uk" id="option-uk">United Kingdom</option>
+                        <option value="ca" id="option-ca">Canada</option>
+                        <option value="au" id="option-au">Australia</option>
+                        <option value="de" id="option-de">Germany</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="message-textarea" id="message-label">Message</label>
+                    <textarea 
+                        id="message-textarea" 
+                        name="message" 
+                        rows="4" 
+                        placeholder="Enter your message here..."
+                        aria-label="Message text area"
+                    ></textarea>
+                </div>
+
+                <div class="checkbox-group">
+                    <input 
+                        type="checkbox" 
+                        id="newsletter-checkbox" 
+                        name="newsletter"
+                        aria-label="Subscribe to newsletter"
+                    >
+                    <label for="newsletter-checkbox" id="newsletter-label">Subscribe to newsletter</label>
+                </div>
+
+                <div class="checkbox-group">
+                    <input 
+                        type="checkbox" 
+                        id="terms-checkbox" 
+                        name="terms"
+                        aria-required="true"
+                        aria-label="Accept terms and conditions"
+                    >
+                    <label for="terms-checkbox" id="terms-label">I accept the terms and conditions</label>
+                </div>
+
+                <div class="radio-group">
+                    <p id="gender-label">Gender:</p>
+                    <input 
+                        type="radio" 
+                        id="gender-male" 
+                        name="gender" 
+                        value="male"
+                        aria-label="Male"
+                    >
+                    <label for="gender-male" id="label-male">Male</label>
+                    
+                    <input 
+                        type="radio" 
+                        id="gender-female" 
+                        name="gender" 
+                        value="female"
+                        aria-label="Female"
+                    >
+                    <label for="gender-female" id="label-female">Female</label>
+                    
+                    <input 
+                        type="radio" 
+                        id="gender-other" 
+                        name="gender" 
+                        value="other"
+                        aria-label="Other"
+                    >
+                    <label for="gender-other" id="label-other">Other</label>
+                </div>
+
+                <button type="submit" id="submit-button" aria-label="Submit the form">Submit Form</button>
+                <button type="reset" id="reset-button" aria-label="Reset the form">Reset</button>
+            </form>
+        </section>
+
+        <!-- Buttons Section -->
+        <section id="buttons" aria-label="Buttons section">
+            <h2 id="buttons-heading">Button Elements</h2>
+            
+            <button id="primary-button" class="primary" aria-label="Primary action button">Primary Button</button>
+            <button id="secondary-button" class="secondary" aria-label="Secondary action button">Secondary Button</button>
+            <button id="danger-button" class="danger" aria-label="Danger action button">Danger Button</button>
+            <button id="disabled-button" disabled aria-label="Disabled button">Disabled Button</button>
+            <button id="modal-button" aria-label="Open modal dialog">Open Modal</button>
+            
+            <div id="button-result" aria-live="polite" style="margin-top: 15px; padding: 10px; background: #e8f4f8; border-radius: 4px; display: none;">
+                Button clicked!
+            </div>
+        </section>
+
+        <!-- Images Section -->
+        <section id="images" aria-label="Images section">
+            <h2 id="images-heading">Image Elements</h2>
+            
+            <div class="image-gallery" id="image-gallery" aria-label="Image gallery">
+                <img 
+                    src="https://placecats.com/neo/200/150" 
+                    alt="Cat placeholder image - Neo"
+                    id="image-1"
+                    aria-label="First gallery image"
+                >
+                <img 
+                    src="https://placecats.com/millie/200/150" 
+                    alt="Cat placeholder image - Millie"
+                    id="image-2"
+                    aria-label="Second gallery image"
+                >
+                <img 
+                    src="https://placecats.com/bella/200/150" 
+                    alt="Cat placeholder image - Bella"
+                    id="image-3"
+                    aria-label="Third gallery image"
+                >
+                <img 
+                    src="https://placecats.com/g/200/150" 
+                    alt="Grayscale cat placeholder image"
+                    id="image-4"
+                    aria-label="Fourth gallery image"
+                >
+            </div>
+            
+            <div style="margin-top: 20px;">
+                <img 
+                    src="https://placecats.com/millie_neo/400/200" 
+                    alt="Large cat placeholder image - Millie and Neo"
+                    id="large-image"
+                    aria-label="Large featured image"
+                >
+            </div>
+        </section>
+
+        <!-- Tables Section -->
+        <section id="tables" aria-label="Tables section">
+            <h2 id="tables-heading">Table Elements</h2>
+            
+            <table id="users-table" aria-label="Users data table">
+                <thead>
+                    <tr>
+                        <th id="th-id" scope="col">ID</th>
+                        <th id="th-name" scope="col">Name</th>
+                        <th id="th-email" scope="col">Email</th>
+                        <th id="th-status" scope="col">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr id="row-1">
+                        <td id="cell-1-1">1</td>
+                        <td id="cell-1-2">John Doe</td>
+                        <td id="cell-1-3">john.doe@example.com</td>
+                        <td id="cell-1-4">
+                            <span class="status-badge status-active" id="status-1" aria-label="Active status">Active</span>
+                        </td>
+                    </tr>
+                    <tr id="row-2">
+                        <td id="cell-2-1">2</td>
+                        <td id="cell-2-2">Jane Smith</td>
+                        <td id="cell-2-3">jane.smith@example.com</td>
+                        <td id="cell-2-4">
+                            <span class="status-badge status-active" id="status-2" aria-label="Active status">Active</span>
+                        </td>
+                    </tr>
+                    <tr id="row-3">
+                        <td id="cell-3-1">3</td>
+                        <td id="cell-3-2">Bob Johnson</td>
+                        <td id="cell-3-3">bob.johnson@example.com</td>
+                        <td id="cell-3-4">
+                            <span class="status-badge status-inactive" id="status-3" aria-label="Inactive status">Inactive</span>
+                        </td>
+                    </tr>
+                    <tr id="row-4">
+                        <td id="cell-4-1">4</td>
+                        <td id="cell-4-2">Alice Williams</td>
+                        <td id="cell-4-3">alice.williams@example.com</td>
+                        <td id="cell-4-4">
+                            <span class="status-badge status-pending" id="status-4" aria-label="Pending status">Pending</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Lists Section -->
+        <section id="lists" aria-label="Lists section">
+            <h2 id="lists-heading">List Elements</h2>
+            
+            <h3 id="unordered-list-heading">Unordered List</h3>
+            <ul id="unordered-list" aria-label="Unordered list of items">
+                <li id="list-item-1">First item</li>
+                <li id="list-item-2">Second item</li>
+                <li id="list-item-3">Third item</li>
+                <li id="list-item-4">Fourth item</li>
+            </ul>
+
+            <h3 id="ordered-list-heading">Ordered List</h3>
+            <ol id="ordered-list" aria-label="Ordered list of steps">
+                <li id="step-1">Step one</li>
+                <li id="step-2">Step two</li>
+                <li id="step-3">Step three</li>
+                <li id="step-4">Step four</li>
+            </ol>
+        </section>
+
+        <!-- Alerts Section -->
+        <section id="alerts" aria-label="Alerts section">
+            <h2 id="alerts-heading">Alert Messages</h2>
+            
+            <div class="alert alert-success" id="success-alert" role="alert" aria-label="Success message">
+                <strong id="success-title">Success!</strong> This is a success message.
+            </div>
+            
+            <div class="alert alert-error" id="error-alert" role="alert" aria-label="Error message">
+                <strong id="error-title">Error!</strong> This is an error message.
+            </div>
+            
+            <div class="alert alert-info" id="info-alert" role="alert" aria-label="Information message">
+                <strong id="info-title">Info!</strong> This is an informational message.
+            </div>
+        </section>
+
+        <!-- Modal -->
+        <div id="test-modal" class="modal" role="dialog" aria-labelledby="modal-title" aria-modal="true">
+            <div class="modal-content">
+                <span class="close" id="close-modal" aria-label="Close modal">&times;</span>
+                <h2 id="modal-title">Test Modal</h2>
+                <p id="modal-content-text">This is a modal dialog for testing.</p>
+                <button id="modal-close-button" aria-label="Close modal button">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple interactivity for testing
+        document.getElementById('modal-button').addEventListener('click', function() {
+            document.getElementById('test-modal').style.display = 'block';
+        });
+
+        document.getElementById('close-modal').addEventListener('click', function() {
+            document.getElementById('test-modal').style.display = 'none';
+        });
+
+        document.getElementById('modal-close-button').addEventListener('click', function() {
+            document.getElementById('test-modal').style.display = 'none';
+        });
+
+        window.addEventListener('click', function(event) {
+            const modal = document.getElementById('test-modal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        // Button click handlers
+        const buttons = ['primary-button', 'secondary-button', 'danger-button'];
+        buttons.forEach(function(buttonId) {
+            document.getElementById(buttonId).addEventListener('click', function() {
+                const result = document.getElementById('button-result');
+                result.textContent = buttonId + ' was clicked!';
+                result.style.display = 'block';
+                setTimeout(function() {
+                    result.style.display = 'none';
+                }, 3000);
+            });
+        });
+
+        // Form submission
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Form submitted! (This is just a test page)');
+        });
+    </script>
+</body>
+</html>
+
