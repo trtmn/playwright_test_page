@@ -40,6 +40,10 @@ This page is designed to be tested with Playwright. You can use various selector
 - `page.get_by_role("button", name="Submit Form")` - Select by role
 - `page.get_by_alt_text("Cat placeholder image - Neo")` - Select images by alt text
 
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
 ## GitHub Pages Setup
 
 This repository uses GitHub Actions to automatically deploy to GitHub Pages. After pushing to the `main` branch:
